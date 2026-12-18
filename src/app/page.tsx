@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
 import { ArrowRight, Disc3 } from "lucide-react";
 
 export default function HomePage() {
   const { t } = useLanguage();
+  const { user } = useAuth();
 
   return (
     <div className="relative flex min-h-[calc(100vh-12rem)] flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
@@ -37,7 +39,7 @@ export default function HomePage() {
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
           <Link
-            href="/contact"
+            href={user ? "/dashboard" : "/login"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-md bg-accent hover:bg-accent-hover text-black font-semibold text-xs uppercase tracking-[0.18em] px-8 py-4 transition-all duration-200 shadow-md shadow-accent/20 hover:shadow-accent/40 active:scale-[0.98]"
           >
             <span>{t.home.applyButton}</span>

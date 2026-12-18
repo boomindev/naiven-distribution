@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AuthProvider } from "@/context/AuthContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -67,12 +68,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
-      <body className="font-sans bg-[#080808] text-neutral-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-black">
+    <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`} suppressHydrationWarning>
+      <body
+        className="font-sans bg-[#080808] text-neutral-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-black"
+        suppressHydrationWarning
+      >
         <LanguageProvider>
-          <Navbar />
-          <main className="flex-1 pt-24 pb-16">{children}</main>
-          <Footer />
+          <AuthProvider>
+            <Navbar />
+            <main className="flex-1 pt-24 pb-16">{children}</main>
+            <Footer />
+          </AuthProvider>
         </LanguageProvider>
       </body>
     </html>

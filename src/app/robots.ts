@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/dashboard", "/account", "/login", "/register", "/auth/"],
     },
     sitemap: "https://naivendistribution.com/sitemap.xml",
   };
